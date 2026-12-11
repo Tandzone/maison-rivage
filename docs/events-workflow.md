@@ -30,7 +30,9 @@ Hall schedules may overlap: they do not reserve exclusive hall inventory in this
 
 `[rivage_events]` lists upcoming/current events ordered by start time. `[rivage_events period="past"]` lists past events newest first. Each list has its own pagination, up to 12 cards per page. `[rivage_events limit="2"]` is the home teaser. Cancelled, archived and unpublished events are excluded. Detail pages show local date/time, general venue, status and fictional-event disclosure; physical room identifiers and booking data remain private.
 
-Setup creates four event stories (three upcoming, one past) and two additional journal stories, bringing the seeded journal to five. Dates are relative to the first setup only. Rerunning setup preserves edited stories, schedules, cancellations and dates. It does not move past demo events into the future. Review dates before producing portfolio screenshots or deploying.
+Setup creates four event stories (three upcoming, one past) and two additional journal stories, bringing the seeded journal to five. Dates are relative to the first setup only. Rerunning setup preserves edited stories, schedules, cancellations and dates.
+
+For portfolio demonstrations, an opt-in daily WP-Cron task (`rivage_demo_events_tick`, enabled when `RIVAGE_DEMO_MODE` is truthy via constant or environment variable) rolls the three seeded upcoming demo events forward (`+5`, `+12`, `+19` days) once they have passed. It runs through the transactional `event_change()` API so suite occupancy stays synchronized, advances day by day up to 30 days on booking conflicts, and leaves the past archive event, cancelled/archived records and manually saved schedules (`_rivage_demo_manual_schedule`) untouched.
 
 The events/home migration updates only untouched starter content, saves a backup in `_rivage_pre_events_content`, and leaves customized pages alone. If skipped, insert the appropriate shortcode manually. Existing AI concept imagery is reused; no new generated views were introduced.
 
@@ -39,6 +41,7 @@ The events/home migration updates only untouched starter content, saves a backup
 ```bash
 ./bin/dev check
 ./bin/dev wp eval-file /workspace/scripts/tests/events.php
+./bin/dev wp eval-file /workspace/scripts/tests/demo-events-cron.php
 ./bin/dev wp eval-file /workspace/scripts/tests/bookings.php
 python3 scripts/tests/event-booking-race.py
 ```

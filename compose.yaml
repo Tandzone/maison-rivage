@@ -16,6 +16,7 @@ x-wp-environment: &wp-environment
     require '/opt/rivage-preview.php';
   RIVAGE_LOCAL_URL: ${WP_URL:-http://localhost:8080}
   RIVAGE_PREVIEW_URL: ${RIVAGE_PREVIEW_URL:-}
+  RIVAGE_DEMO_MODE: ${RIVAGE_DEMO_MODE:-false}
   RIVAGE_SMTP_HOST: mailpit
   RIVAGE_SMTP_PORT: "1025"
 

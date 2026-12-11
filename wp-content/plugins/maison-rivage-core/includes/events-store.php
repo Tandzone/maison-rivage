@@ -60,7 +60,7 @@ function event_room_valid( $id ) {
 function event_change( $id, $action, $input = array(), $revision = null, $system = false ) {
     global $wpdb;
     if ( ! $system && ! current_user_can( 'manage_options' ) ) { return booking_error( 'permission', 'You cannot manage event schedules.' ); }
-    if ( ( ! $system && in_array( $action, array( 'archive', 'restore' ), true ) ) || ! in_array( $action, array( 'schedule', 'cancel', 'archive', 'restore' ), true ) || ( $system && ! in_array( $action, array( 'archive', 'restore' ), true ) ) ) { return booking_error( 'action', 'Invalid event action.' ); }
+    if ( ( ! $system && in_array( $action, array( 'archive', 'restore' ), true ) ) || ! in_array( $action, array( 'schedule', 'cancel', 'archive', 'restore' ), true ) || ( $system && ! in_array( $action, array( 'schedule', 'archive', 'restore' ), true ) ) ) { return booking_error( 'action', 'Invalid event action.' ); }
     $post = get_post( $id );
     if ( ! $post || 'rivage_event' !== $post->post_type ) { return booking_error( 'event', 'Event not found.' ); }
     $times = array();

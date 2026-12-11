@@ -117,3 +117,10 @@
 
 - Preserved the full supplied report locally under ignored audit artifacts and committed a compact sanitized summary. SEO-only mobile score: 61/100; failed checks are missing meta description and local noindex.
 - Tracked metadata/indexing review for deployment. Kept intentional local/private noindex unchanged; no performance or accessibility score is inferred from this report.
+
+## 2026-12-11 — Opt-in WP-Cron for rolling demo event dates
+
+- Added `events-demo-cron.php` with a daily WP-Cron hook (`rivage_demo_events_tick`), opt-in via `RIVAGE_DEMO_MODE` (constant or environment variable; enabled in `.env.example` and local `.env`, defaulted to `false` in `compose.yaml`).
+- Allowed transactional system scheduling in `event_change()` so cron updates synchronize `rivage_events` and `rivage_occupancy` (with ±1h suite buffers) and automatically advance past confirmed-booking conflicts.
+- Protected manually edited schedules (`_rivage_demo_manual_schedule`), cancelled/archived events, already upcoming events and the past archive story (`an-afternoon-at-the-house`).
+- Added and passed `scripts/tests/demo-events-cron.php`, passed `./bin/dev check` and `scripts/tests/events.php`, and verified live `wp cron event run rivage_demo_events_tick` rolling the three seeded upcoming events to future dates.

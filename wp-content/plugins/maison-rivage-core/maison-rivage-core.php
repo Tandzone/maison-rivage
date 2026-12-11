@@ -24,6 +24,7 @@ add_action( 'init', 'MaisonRivage\\register_catalogue' );
 require_once __DIR__ . '/includes/events-store.php';
 require_once __DIR__ . '/includes/events-admin.php';
 require_once __DIR__ . '/includes/events-public.php';
+require_once __DIR__ . '/includes/events-demo-cron.php';
 add_action( 'init', 'MaisonRivage\\event_schema', 6 );
 add_action( 'init', 'MaisonRivage\\register_events' );
 

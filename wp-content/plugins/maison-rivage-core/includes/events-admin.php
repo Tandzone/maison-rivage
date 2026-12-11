@@ -46,6 +46,7 @@ add_action( 'admin_post_rivage_event_schedule', static function () {
     check_admin_referer( 'rivage_event_schedule_' . $id );
     $revision = $value( 'revision' );
     $result = ctype_digit( $revision ) ? event_change( $id, $value( 'transition' ), array( 'start' => $value( 'start' ), 'end' => $value( 'end' ), 'venue' => $value( 'venue' ), 'room_id' => $value( 'room_id' ) ), (int) $revision ) : booking_error( 'stale', 'Reload the schedule before saving.' );
+    if ( ! is_wp_error( $result ) ) { update_post_meta( $id, '_rivage_demo_manual_schedule', '1' ); }
     set_transient( 'rivage_event_notice_' . get_current_user_id(), array( 'error' => is_wp_error( $result ), 'text' => is_wp_error( $result ) ? $result->get_error_message() : 'Event ' . $result->status . '. Room availability updated.' ), 120 );
     wp_safe_redirect( event_schedule_url( $id ) ); exit;
 } );
